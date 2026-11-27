@@ -21,3 +21,9 @@ services:
             $maxNumber: '%wexample_symfony_security.proof_of_work.max_number%'
             $lifetime: '%wexample_symfony_security.proof_of_work.lifetime%'
             $minDelay: '%wexample_symfony_security.proof_of_work.min_delay%'
+
+    # Secrets kept encrypted at rest: the key out of the database, none, nothing encrypted.
+    Wexample\SymfonySecurity\Service\SecretCipher:
+        public: true
+        arguments:
+            $key: '%env(default::SECRET_ENCRYPTION_KEY)%'
