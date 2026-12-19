@@ -4,6 +4,9 @@ services:
         autoconfigure: true
         public: false
 
+    # Every masker in turn, for whatever keeps strings elsewhere than in a log.
+    Wexample\SymfonySecurity\Log\SecretMasker: ~
+
     Wexample\SymfonySecurity\Log\SecretRedactionProcessor:
         tags:
             # Last of the logger's processors: what the others add is walked too.

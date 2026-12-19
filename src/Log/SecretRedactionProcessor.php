@@ -16,8 +16,8 @@ use Wexample\SymfonySecurity\Interface\LogMaskerInterface;
 /**
  * Walks, once, everything a formatter reads of a log record — message,
  * context, extra, array keys included — and hands each string to every
- * masker: the packages and the application only say what their secrets look
- * like.
+ * masker (SecretMasker): the packages and the application only say what their
+ * secrets look like.
  *
  * An exception carried by a record is rewritten in place, with its previous
  * ones: the formatter reads its message after this processor, and a 404
@@ -30,13 +30,16 @@ use Wexample\SymfonySecurity\Interface\LogMaskerInterface;
  */
 class SecretRedactionProcessor
 {
+    private readonly SecretMasker $masker;
+
     /**
      * @param iterable<LogMaskerInterface> $maskers
      */
     public function __construct(
         #[AutowireIterator(LogMaskerInterface::TAG)]
-        private readonly iterable $maskers,
+        iterable $maskers,
     ) {
+        $this->masker = new SecretMasker($maskers);
     }
 
     public function __invoke(LogRecord $record): LogRecord
@@ -50,11 +53,7 @@ class SecretRedactionProcessor
 
     private function mask(string $value): string
     {
-        foreach ($this->maskers as $masker) {
-            $value = $masker->mask($value);
-        }
-
-        return $value;
+        return $this->masker->mask($value);
     }
 
     private function redact(mixed $value): mixed

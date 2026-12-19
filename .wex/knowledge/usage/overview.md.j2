@@ -35,6 +35,18 @@ What the processor walks, so that a masker only ever sees strings:
 
 Not covered: a processor registered on a single handler runs after the logger's processors, so what it adds is not walked; a formatter reading something else than the record.
 
+## Masking what is kept elsewhere than in a log
+
+The maskers are not the logs' alone. `SecretMasker` hands a string to each of them in turn, for whatever else keeps strings that may hold a secret — `symfony-remote-traffic` passes it the address of every request it keeps, and what an error answered:
+
+```php
+public function __construct(private SecretMasker $masker) {}
+
+$row['url'] = $this->masker->mask($url);
+```
+
+A secret declared once, for the logs, is then masked there too.
+
 ## Recording security facts
 
 A package or an application declares its codes as an enum implementing `SecurityEventTypeInterface` (`isFailure()` sets the outcome and the log level), an event extending `AbstractSecurityEvent` that narrows the type, and a log subscriber naming the channel:
