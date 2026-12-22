@@ -1,7 +1,7 @@
 {
   "name": "wexample/symfony-security",
   "description": "Security contracts shared by the Symfony packages: secret redaction in logs, security events, security headers",
-  "version": "6.0.1",
+  "version": "7.0.0",
   "type": "library",
   "license": "MIT",
   "autoload": {
