@@ -1,6 +1,6 @@
 # symfony-security
 
-Version: 7.0.0
+Version: 7.0.1
 
 Security contracts shared by the Symfony packages: secret redaction in logs, security events, security headers
 
