@@ -38,9 +38,6 @@
     "symfony/framework-bundle": "^7.4 || ^8.0",
     "symfony/monolog-bundle": "^3.10"
   },
-  "suggest": {
-    "symfony/monolog-bundle": "Registers the redaction processor on every channel, and the security journals' channels"
-  },
   "repositories": [
     {
       "type": "path",
