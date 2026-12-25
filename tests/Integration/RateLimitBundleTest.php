@@ -78,6 +78,15 @@ class RateLimitBundleTest extends KernelTestCase
         $this->assertSame('fixture_shared', $events[0]->extra['limit']);
     }
 
+    public function testTwoLimitsWithoutANameOnOneActionCountOnTheirOwn(): void
+    {
+        [$statuses, $events] = $this->hit(...array_fill(0, 6, '/twice-limited'));
+
+        $this->assertSame([200, 200, 200, 200, 200, 429], $statuses);
+        $this->assertCount(1, $events);
+        $this->assertSame(5, $events[0]->extra['max']);
+    }
+
     public function testAConfiguredRuleCountsOnlyTheMethodsItNames(): void
     {
         [$reads] = $this->hitWith('GET', '/open', '/open', '/open');

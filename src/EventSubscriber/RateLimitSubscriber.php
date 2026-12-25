@@ -162,8 +162,10 @@ class RateLimitSubscriber implements EventSubscriberInterface
     ): RateLimiterFactory {
         $key = $id.'|'.$limit->limit.'|'.$limit->interval;
 
+        // The window is stored under an id naming the limit and the interval,
+        // or two limits of one action, neither named, would count in one.
         return $this->factories[$key] ??= new RateLimiterFactory([
-            'id' => 'wexample_rate_limit.'.$id,
+            'id' => 'wexample_rate_limit.'.$key,
             'policy' => 'sliding_window',
             'limit' => $limit->limit,
             'interval' => $limit->interval,
